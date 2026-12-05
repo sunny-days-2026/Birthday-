@@ -1,64 +1,102 @@
+
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
-<title>عيد ميلاد سعيد</title>
+<title>Happy Birthday</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#1e1b4b,#4c1d95,#be185d);color:#fff;overflow:hidden;padding:20px}
-.card{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:24px;padding:34px 24px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35);position:relative;z-index:2}
-h1{font-size:30px;margin-bottom:10px}
-.cake{font-size:70px;animation:b 1.6s infinite}
-@keyframes b{50%{transform:translateY(-12px)}}
-p{line-height:2;font-size:18px;margin:12px 0}
-#cd{color:#fde68a;font-size:20px;font-weight:bold}
-button{background:#fde68a;color:#4c1d95;border:0;padding:12px 32px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer;font-family:inherit}
-#msg{display:none}
-.sign{font-size:32px;margin-top:10px}
-.f{position:fixed;top:-40px;font-size:26px;animation:d linear forwards;z-index:1}
-@keyframes d{to{transform:translateY(110vh) rotate(360deg)}}
+body{min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(170deg,#eef5fc 0%,#dbe8f7 60%,#cfe0f3 100%);color:#24425f;padding:24px 14px;text-align:center}
+.card{max-width:560px;margin:0 auto;background:rgba(255,255,255,.85);border:1px solid #cfe0f2;border-radius:22px;padding:28px 20px;box-shadow:0 18px 45px rgba(44,93,143,.12)}
+h1{color:#2c5d8f;font-size:26px;margin-bottom:12px}
+p{line-height:2.1;font-size:17px;margin:10px 0;text-align:justify;color:#24425f}
+.en{direction:ltr;display:none}
+button{background:#4a7fb5;color:#fff;border:0;padding:11px 26px;border-radius:28px;font-size:17px;font-weight:bold;cursor:pointer;font-family:inherit;margin:8px 5px}
+#gift{display:none;margin-top:18px}
+#gift img{width:100%;border-radius:16px;margin:8px 0;border:2px solid #cfe0f2}
+.cap{color:#2c5d8f;font-size:18px;margin-top:10px;line-height:2}
+.sig{font-size:26px;margin:18px 0 6px;line-height:1.7}
+#m{position:fixed;bottom:16px;left:16px;width:48px;height:48px;border-radius:50%;background:rgba(74,127,181,.14);border:1px solid rgba(74,127,181,.45);color:#2c5d8f;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9}
 </style>
 </head>
 <body>
 <div class="card">
-<div class="cake">🎂</div>
-<h1>عيد ميلاد سعيد</h1>
-<p id="cd"></p>
-<button id="bt" onclick="openGift()">افتح الهدية 🎁</button>
-<div id="msg">
-<p>كل سنة وإنت طيب يا محمود 🎉</p>
-<p>يوم جميل لحد جميل، ربنا يفرحك ويوفقك في كل خطوة ويرزقك كل اللي بتتمناه.</p>
-<div class="sign">🦢❣️</div>
+<h1 id="t">عيد ميلاد سعيد يا محمود</h1>
+<div id="ar">
+<p>رغم الألم الذي تسببتَ لي به، لم أستطع أن أدع يوماً كهذا يمر دون أن أتواصل معك. عيد ميلاد سعيد يا محمود، يا أكثر الأشخاص تميزاً!</p>
+<p>لست متأكدة إن كنت ستدرك أن هذه الرسالة مني، لكنني شعرت برغبة قوية في كتابتها اليوم. هناك أشخاص يدخلون حياتنا ويتركون فيها أثراً لا يُمحى، وأنت واحد منهم. ومع مرور الوقت، لا يزال قلبي يحمل لك الكثير من الحب.</p>
+<p>في عيد ميلادك، أتمنى لك حياةً بجمال روحك؛ فلتكن أيامك مليئة بالسلام والضحكات والنجاح، وليتحقق كل حلم تحمله في قلبك. وأجل، ما زلت أدعو يومياً بأن تحصل على تلك السيارة الجديدة التي طالما تحدثت عنها؛ فأنا أعلم مقدار السعادة التي ستجلبها لك.</p>
+<p>أرجوك اعتنِ بنفسك جيداً، وابتسم كثيراً اليوم، واعلم أن هناك من يفكر بك في مكان ما ويتمنى لك كل الخير. عيد ميلاد سعيد يا محمود، ستظل دائماً شخصاً مميزاً بالنسبة لي.</p>
+</div>
+  
+<div id="en" class="en">
+<p>Even though I was hurt because of you, I couldn't let a day like this pass without reaching out to you. Happy birthday to the most special person, Mahmoud!</p>
+<p>I'm not sure if you'll realize this message is from me, but I felt a strong urge to write it today. Some people enter our lives and leave an indelible mark. You are one of them. Even as time passes, my heart still holds a great deal of love for you.</p>
+<p>On your birthday, I wish you a life as beautiful as your own soul. May your days be filled with peace, laughter, success, and the fulfillment of every dream you hold in your heart. And yes, I still pray every day that you get that new car you always talked about. I know how much happiness it would bring you.</p>
+<p>Please take good care of yourself, smile often today, and know that somewhere out there, someone is thinking of you and wishing you all the best. Happy birthday, Mahmoud. You will always be a special person to me.</p>
+</div>
+<div class="sig">🦢 ❣️❣️❣️❣️❣️❣️❣️</div>
+<button onclick="lang()">انقر للترجمة</button>
+<button id="gb" onclick="gift()">افتح الهدية</button>
+<div id="gift">
+<img src="gift1.jpg" alt="">
+<img src="gift2.jpg" alt="">
+<div class="cap">هدية عيد ميلادك اللي خلاص مبقاش ينفع أديهالك 😅</div>
 </div>
 </div>
+<div id="m" onclick="music()">♪</div>
 <script>
-var target=new Date(new Date().getFullYear(),11,9);
-function tick(){
-var now=new Date();
-var days=Math.ceil((target-now)/86400000);
-var el=document.getElementById('cd');
-if(days>0){el.textContent='فاضل '+days+' يوم على يومك ✨';}
-else if(days==0||days==-0){el.textContent='النهارده يومك! 🥳';}
-else{el.textContent='يوم ميلادك عدّى بخير 💜';}
+var en=false;
+function lang(){
+en=!en;
+document.getElementById('ar').style.display=en?'none':'block';
+document.getElementById('en').style.display=en?'block':'none';
+document.getElementById('t').textContent=en?'Happy Birthday Mahmoud':'عيد ميلاد سعيد يا محمود';
+document.getElementById('gb').textContent=en?'Open the gift':'افتح الهدية';
 }
-tick();
-function fall(){
-var s=['🎈','🎉','✨','💜','🎂','🦢'];
-var e=document.createElement('div');
-e.className='f';
-e.textContent=s[Math.floor(Math.random()*s.length)];
-e.style.left=Math.random()*95+'vw';
-e.style.animationDuration=(3+Math.random()*3)+'s';
-document.body.appendChild(e);
-setTimeout(function(){e.remove();},6500);
+function gift(){
+document.getElementById('gift').style.display='block';
+document.getElementById('gb').style.display='none';
 }
-function openGift(){
-document.getElementById('bt').style.display='none';
-document.getElementById('msg').style.display='block';
-setInterval(fall,250);
+var ac=null,played=false;
+function note(f,t,d,v){
+var o=ac.createOscillator(),g=ac.createGain();
+o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(0,t);
+g.gain.linearRampToValueAtTime(v,t+.02);
+g.gain.exponentialRampToValueAtTime(.0001,t+d);
+o.connect(g);g.connect(ac.destination);
+o.start(t);o.stop(t+d+.05);
 }
+function play(){
+if(played)return;played=true;
+var mel=[[392,.5],[392,.5],[440,1],[392,1],[523,1],[494,2],[392,.5],[392,.5],[440,1],[392,1],[587,1],[523,2],[392,.5],[392,.5],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.5],[698,.5],[659,1],[523,1],[587,1],[523,2]];
+var t=ac.currentTime+.2,b=.52,i,r;
+for(r=0;r<2;r++){
+for(i=0;i<mel.length;i++){
+note(mel[i][0],t,mel[i][1]*b*.9,.16);
+t+=mel[i][1]*b;
+}
+t+=b*1.5;
+}
+document.getElementById('m').style.display='none';
+}
+function music(){
+try{
+if(played)return;
+if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();}
+var p=ac.resume?ac.resume():null;
+var go=function(){if(played)return;if(ac.state!=='running')return;play();};
+if(p&&p.then){p.then(go).catch(function(){});}else{go();}
+}catch(e){}
+}
+window.addEventListener('load',music);
+document.addEventListener('touchstart',music);
+document.addEventListener('click',music);
+document.addEventListener('keydown',music);
 </script>
 </body>
-  </html>
+</html>
