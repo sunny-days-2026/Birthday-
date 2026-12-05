@@ -38,25 +38,25 @@ button{background:#4a7fb5;color:#fff;border:0;padding:11px 26px;border-radius:28
 <p>أرجوك اعتنِ بنفسك جيداً، وابتسم كثيراً اليوم، واعلم أن هناك من يفكر بك في مكان ما ويتمنى لك كل الخير. عيد ميلاد سعيد يا محمود، ستظل دائماً شخصاً مميزاً بالنسبة لي.</p>
 </div>
 <div class="sig">🦢 ❣️❣️❣️❣️❣️❣️❣️</div>
-<button onclick="lang()">انقر للترجمة</button>
-<button id="gb" onclick="gift()">Open the gift</button>
+<button onclick="switchLang()">انقر للترجمة</button>
+<button id="gb" onclick="openGift()">Open the gift</button>
 <div id="gift">
 <img src="1b74300d3e331f6a15f7269df7d0edfe.jpg" alt="">
 <img src="4190698203f40faded95ec3587c36ff6.jpg" alt="">
 <div class="cap">هدية عيد ميلادك اللي خلاص مبقاش ينفع أديهالك 😅</div>
 </div>
 </div>
-<div id="m" onclick="music()">♪</div>
+<div id="m" onclick="startMusic()">♪</div>
 <script>
 var ar=false;
-function lang(){
+function switchLang(){
 ar=!ar;
 document.getElementById('en').style.display=ar?'none':'block';
 document.getElementById('ar').style.display=ar?'block':'none';
 document.getElementById('t').textContent=ar?'عيد ميلاد سعيد يا محمود':'Happy Birthday Mahmoud';
 document.getElementById('gb').textContent=ar?'افتح الهدية':'Open the gift';
 }
-function gift(){
+function openGift(){
 document.getElementById('gift').style.display='block';
 document.getElementById('gb').style.display='none';
 }
@@ -83,7 +83,7 @@ t+=b*1.5;
 }
 document.getElementById('m').style.display='none';
 }
-function music(){
+function startMusic(){
 try{
 if(played)return;
 if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();}
@@ -92,10 +92,10 @@ var go=function(){if(played)return;if(ac.state!=='running')return;play();};
 if(p&&p.then){p.then(go).catch(function(){});}else{go();}
 }catch(e){}
 }
-window.addEventListener('load',music);
-document.addEventListener('touchstart',music);
-document.addEventListener('click',music);
-document.addEventListener('keydown',music);
+window.addEventListener('load',startMusic);
+document.addEventListener('touchstart',startMusic);
+document.addEventListener('click',startMusic);
+document.addEventListener('keydown',startMusic);
 </script>
 </body>
-  </html>
+</html>
