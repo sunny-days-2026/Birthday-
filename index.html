@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>عيد ميلاد سعيد</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#1e1b4b,#4c1d95,#be185d);color:#fff;overflow:hidden;padding:20px}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:24px;padding:34px 24px;max-width:420px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.35);position:relative;z-index:2}
+h1{font-size:30px;margin-bottom:10px}
+.cake{font-size:70px;animation:b 1.6s infinite}
+@keyframes b{50%{transform:translateY(-12px)}}
+p{line-height:2;font-size:18px;margin:12px 0}
+#cd{color:#fde68a;font-size:20px;font-weight:bold}
+button{background:#fde68a;color:#4c1d95;border:0;padding:12px 32px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer;font-family:inherit}
+#msg{display:none}
+.sign{font-size:32px;margin-top:10px}
+.f{position:fixed;top:-40px;font-size:26px;animation:d linear forwards;z-index:1}
+@keyframes d{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="cake">🎂</div>
+<h1>عيد ميلاد سعيد</h1>
+<p id="cd"></p>
+<button id="bt" onclick="openGift()">افتح الهدية 🎁</button>
+<div id="msg">
+<p>كل سنة وإنت طيب يا محمود 🎉</p>
+<p>يوم جميل لحد جميل، ربنا يفرحك ويوفقك في كل خطوة ويرزقك كل اللي بتتمناه.</p>
+<div class="sign">🦢❣️</div>
+</div>
+</div>
+<script>
+var target=new Date(new Date().getFullYear(),11,9);
+function tick(){
+var now=new Date();
+var days=Math.ceil((target-now)/86400000);
+var el=document.getElementById('cd');
+if(days>0){el.textContent='فاضل '+days+' يوم على يومك ✨';}
+else if(days==0||days==-0){el.textContent='النهارده يومك! 🥳';}
+else{el.textContent='يوم ميلادك عدّى بخير 💜';}
+}
+tick();
+function fall(){
+var s=['🎈','🎉','✨','💜','🎂','🦢'];
+var e=document.createElement('div');
+e.className='f';
+e.textContent=s[Math.floor(Math.random()*s.length)];
+e.style.left=Math.random()*95+'vw';
+e.style.animationDuration=(3+Math.random()*3)+'s';
+document.body.appendChild(e);
+setTimeout(function(){e.remove();},6500);
+}
+function openGift(){
+document.getElementById('bt').style.display='none';
+document.getElementById('msg').style.display='block';
+setInterval(fall,250);
+}
+</script>
+</body>
+  </html>
