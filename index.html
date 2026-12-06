@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -59,7 +58,8 @@ function openGift(){
 document.getElementById('gift').style.display='block';
 document.getElementById('gb').style.display='none';
 }
-var ac=null,played=false;
+var ac=null,started=false,nextT=0,melIdx=0,timer=null,muted=false;
+var mel=[[392,.5],[392,.5],[440,1],[392,1],[523,1],[494,2],[392,.5],[392,.5],[440,1],[392,1],[587,1],[523,2],[392,.5],[392,.5],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.5],[698,.5],[659,1],[523,1],[587,1],[523,2]];
 function note(f,t,d,v){
 var o=ac.createOscillator(),g=ac.createGain();
 o.type='sine';o.frequency.value=f;
@@ -69,25 +69,43 @@ g.gain.exponentialRampToValueAtTime(.0001,t+d);
 o.connect(g);g.connect(ac.destination);
 o.start(t);o.stop(t+d+.05);
 }
+function sched(){
+if(!ac)return;
+if(muted){nextT=ac.currentTime+.3;melIdx=0;return;}
+var b=.52;
+while(nextT<ac.currentTime+1.5){
+var n=mel[melIdx];
+note(n[0],nextT,n[1]*b*.9,.16);
+nextT+=n[1]*b;
+melIdx++;
+if(melIdx>=mel.length){melIdx=0;nextT+=b*1.5;}
+}
+}
 function play(){
-if(played)return;played=true;
-var mel=[[392,.5],[392,.5],[440,1],[392,1],[523,1],[494,2],[392,.5],[392,.5],[440,1],[392,1],[587,1],[523,2],[392,.5],[392,.5],[784,1],[659,1],[523,1],[494,1],[440,2],[698,.5],[698,.5],[659,1],[523,1],[587,1],[523,2]];
-var t=ac.currentTime+.2,b=.52,i,r;
-for(r=0;r<2;r++){
-for(i=0;i<mel.length;i++){
-note(mel[i][0],t,mel[i][1]*b*.9,.16);
-t+=mel[i][1]*b;
+if(started)return;
+started=true;
+nextT=ac.currentTime+.2;melIdx=0;
+sched();
+timer=setInterval(sched,250);
+var m=document.getElementById('m');
+m.textContent='\u266a';
+m.onclick=toggleMute;
 }
-t+=b*1.5;
+function toggleMute(){
+muted=!muted;
+document.getElementById('m').textContent=muted?'\ud83d\udd07':'\u266a';
+if(!muted){
+if(ac.state!=='running'&&ac.resume){ac.resume();}
+nextT=ac.currentTime+.2;melIdx=0;
+sched();
 }
-document.getElementById('m').style.display='none';
 }
 function startMusic(){
 try{
-if(played)return;
+if(started)return;
 if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();}
+var go=function(){if(started)return;if(ac.state!=='running')return;play();};
 var p=ac.resume?ac.resume():null;
-var go=function(){if(played)return;if(ac.state!=='running')return;play();};
 if(p&&p.then){p.then(go).catch(function(){});}else{go();}
 }catch(e){}
 }
@@ -95,6 +113,9 @@ window.addEventListener('load',startMusic);
 document.addEventListener('touchstart',startMusic);
 document.addEventListener('click',startMusic);
 document.addEventListener('keydown',startMusic);
+document.addEventListener('visibilitychange',function(){
+if(!document.hidden&&ac&&ac.state==='suspended'&&ac.resume){ac.resume();}
+});
 </script>
 </body>
 </html>
